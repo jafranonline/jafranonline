@@ -21,4 +21,4 @@ Replace the old text-heavy profile README with a minimal, typographic, lightly a
 6. [ ] Commit, push (workflow `.github/workflows/stats.yml` written)
 
 ## Status
-Built and previewed locally (light + dark). Waiting on Jafran's review before pushing.
+Pushed to branch `redesign-preview`; verified rendering on github.com (all 24 images load, dark theme switches, fonts and animations work). Hero now "I build agents that do the boring parts." with an AI section. Next: Jafran approves, then merge to master (goes live).
