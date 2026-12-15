@@ -220,34 +220,15 @@ def grid_section(t: dict, items: list, title: str, note: str | None = None) -> s
     return svg(w, h, ["mono", "serif", "sans"], css, body,
                f"{title}: " + "; ".join(f"{hd}: {' '.join(l)}" for _, hd, l in items))
 
-PRODUCTS = [
-    ("packedge", "https://packedge.dev", "SAAS  ·  WORDPRESS", "PackEdge",
-     ["The business OS for WordPress plugin", "makers: licensing, releases, analytics."]),
-    ("xinbox", "https://xinbox.dev", "SAAS  ·  AI SUPPORT", "Xinbox",
-     ["Customer support, automated. Inbox, team,", "AI assistant and help center in one place."]),
-    ("anycapt", "https://anycapt.com", "CHROME EXTENSION  ·  AI", "AnyCapt",
-     ["Captions, subtitles and transcripts for any", "video or meeting on the web, 100+ languages."]),
-    ("likhito", "https://likhito.com", "AI  ·  HANDWRITING", "Likhito",
-     ["Paste any AI answer and get it back in", "your own handwriting on A4, ready to print."]),
-    ("ajaxpress", "https://arraystory.com/ajaxpress/", "WORDPRESS PLUGIN", "AjaxPress",
-     ["Turns any WordPress site into a fast", "single-page app with a persistent player."]),
-    ("insane-mailer", "https://arraystory.com/insane-mailer/", "EMAIL  ·  COMING SOON", "Insane Mailer",
-     ["Queue-based email sending in 130 KB.", "AWS SES, Mailgun or any SMTP."]),
-]
-
-OPEN_SOURCE = [
+SELECTED = [
     ("aeon", "https://github.com/jafranonline/aeon", "AI AGENT", "Aeon",
      ["A self-evolving, system-level AI agent that", "lives in your kernel. A virtual sysadmin."]),
-    ("sip", "https://github.com/jafranonline/sip", "MACOS APP", "Sip",
-     ["Menu bar app for Claude Code: live usage,", "scheduled sessions, a guard at the plan limit."]),
+    ("insane-mailer", "https://arraystory.com/insane-mailer/", "EMAIL  ·  COMING SOON", "Insane Mailer",
+     ["Queue-based email sending in 130 KB.", "AWS SES, Mailgun or any SMTP."]),
     ("iswordpress", "https://arraystory.com/wordpress-plugin-theme-detector/", "BROWSER EXTENSION", "IsWordPress",
      ["Spot WordPress sites in one click and see", "which theme and plugins they run."]),
     ("thumb-browser", "https://www.npmjs.com/package/thumb-browser", "JS LIBRARY", "Thumb",
      ["Dependency-free browser fingerprinting for", "analytics, bot detection and sessions."]),
-    ("owl", "https://github.com/appdets/owl", "REAL-TIME", "Owl",
-     ["Real-time push and messaging for the web,", "over WebSockets and WebRTC."]),
-    ("socketcast", "https://www.npmjs.com/package/socketcast", "STREAMING", "SocketCast",
-     ["Streams audio from a server to browsers", "and APIs over WebSockets."]),
 ]
 
 
@@ -460,8 +441,8 @@ def main() -> None:
         write("ai", name, grid_section(t, AI_WORK, "What I build with AI", AI_NOTE))
         write("craft", name, grid_section(t, CRAFT, "Beyond the code"))
         write("physics", name, physics(t))
-        for i, (slug, _, label, title, lines) in enumerate(PRODUCTS + OPEN_SOURCE):
-            write(f"project-{slug}", name, card(t, i % 6, label, title, lines))
+        for i, (slug, _, label, title, lines) in enumerate(SELECTED):
+            write(f"project-{slug}", name, card(t, i, label, title, lines))
     build_stats(refetch=not STATS_CACHE.exists())
 
 
