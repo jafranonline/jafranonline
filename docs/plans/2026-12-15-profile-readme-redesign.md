@@ -1,0 +1,24 @@
+# Profile README redesign (jafranonline/jafranonline)
+
+## Goal
+Replace the old text-heavy profile README with a minimal, typographic, lightly animated one. Build and preview offline; push only after Jafran approves.
+
+## Decisions
+- README only (no jafran.dev rebuild).
+- GitHub strips CSS/JS, so visuals are self-made SVGs in `assets/`, with CSS animations inside the SVG and fonts embedded as subset woff2 data URIs. Light/dark variants are served via `<picture>` + `prefers-color-scheme`.
+- Type: Instrument Serif (display), Geist (text), Geist Mono (labels). All OFL.
+- Palette: warm neutrals and one terracotta accent. Light bg #F6F4EF, dark bg #151618.
+- Voice: short and casual. Role: Senior Software Engineer at WPPOOL. Nothing related to HypeMill.
+- Stats: self-generated (`scripts/build.py --stats`) via GitHub GraphQL, rebuilt daily by a GitHub Action. No third-party widget.
+- Links use `jafranonline` (the `imjafran` account no longer exists).
+
+## Steps
+1. [x] Clone the repo, fetch fonts
+2. [x] `scripts/build.py`: subset fonts, generate hero, project cards, timeline, stats SVGs (light + dark)
+3. [x] New `README.md` (replaces `readme.md`)
+4. [x] `scripts/preview.py`: offline preview page; check in browser, light + dark
+5. [ ] Jafran reviews
+6. [ ] Commit, push (workflow `.github/workflows/stats.yml` written)
+
+## Status
+Built and previewed locally (light + dark). Waiting on Jafran's review before pushing.
