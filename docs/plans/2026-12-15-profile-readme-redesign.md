@@ -8,7 +8,7 @@ Replace the old text-heavy profile README with a minimal, typographic, lightly a
 - GitHub strips CSS/JS, so visuals are self-made SVGs in `assets/`, with CSS animations inside the SVG and fonts embedded as subset woff2 data URIs. Light/dark variants are served via `<picture>` + `prefers-color-scheme`.
 - Type: Instrument Serif (display), Geist (text), Geist Mono (labels). All OFL.
 - Palette: warm neutrals and one terracotta accent. Light bg #F6F4EF, dark bg #151618.
-- Voice: short and casual. Role: Senior Software Engineer at WPPOOL. Nothing related to HypeMill.
+- Voice: short and casual. Positioning: architect-minded AI engineer, no language boundaries; hero "I build agents that do the boring parts." Sections: AI work, Beyond the code (design, requirements, algorithms, leadership, testing, DevOps). No language icon row. Nothing related to HypeMill.
 - Stats: self-generated (`scripts/build.py --stats`) via GitHub GraphQL, rebuilt daily by a GitHub Action. No third-party widget.
 - Links use `jafranonline` (the `imjafran` account no longer exists).
 

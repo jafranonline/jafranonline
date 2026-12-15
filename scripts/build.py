@@ -136,7 +136,7 @@ def hero(t: dict) -> str:
         "</g></g>"
         '<line class="rule" x1="57" y1="186" x2="121" y2="186"/>'
         f'<g class="fade d2">{text(56, 222, "I build agents that do the boring parts.", "role")}</g>'
-        f'<g class="fade d3">{text(56, 250, "AI agents, MCP tooling and retrieval systems.", "sub")}</g>'
+        f'<g class="fade d3">{text(56, 250, "Architect at heart. No language boundaries.", "sub")}</g>'
         f'<g class="fade d4">{text(56, 284, "$ think --more && code --less", "motto")}'
         f'<rect class="cursor" x="304" y="273" width="8" height="15"/></g>'
         f"{orbits}"
@@ -154,52 +154,78 @@ AI_WORK = [
      ["Embeddings and hybrid search that", "ground answers in the right context."]),
 ]
 
+CRAFT = [
+    ("01  ·  ARCHITECTURE", "Systems design",
+     ["Data models, APIs and trade-offs,", "settled before the first line."]),
+    ("02  ·  ANALYSIS", "Requirements",
+     ["Turning vague asks into clear scope", "and acceptance criteria."]),
+    ("03  ·  FUNDAMENTALS", "Algorithms",
+     ["Right data structures and complexity,", "fewer round trips, less memory."]),
+    ("04  ·  LEADERSHIP", "Leading teams",
+     ["Lead engineer and department head.", "Agile, Scrum and steady delivery."]),
+    ("05  ·  QUALITY", "Testing",
+     ["Unit, integration and end-to-end tests", "that catch real regressions."]),
+    ("06  ·  OPERATIONS", "DevOps",
+     ["CI/CD, Linux servers, containers and", "edge platforms, run with care."]),
+]
 
-def ai_section(t: dict) -> str:
-    w, h, col = 840, 246, 264
+AI_NOTE = "parallel Claude Code agents with my own skills, hooks and MCP servers"
+
+
+def grid_section(t: dict, items: list, title: str, note: str | None = None) -> str:
+    w, col, row_h = 840, 264, 150
+    rows = (len(items) + 2) // 3
+    grid_h = 40 + rows * row_h - 10
+    h = grid_h + 74 if note else (rows - 1) * row_h + 178
     css = f"""
 .mono{{font:11px 'mono';letter-spacing:.14em;fill:{t['muted']}}}
 .title{{font:27px 'serif';fill:{t['text']}}}
 .desc{{font:13.5px 'sans';fill:{t['muted']}}}
 .note{{font:13px 'mono';fill:{t['muted']}}}
-.note b{{fill:{t['text']};font-weight:400}}
 .in{{animation:in .7s cubic-bezier(.2,.7,.1,1) both}}
 .pulse{{animation:pulse 2.4s ease-in-out infinite}}
 @keyframes in{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
 @keyframes pulse{{50%{{opacity:.25}}}}
 """
-    cols = []
-    for n, (label, title, lines) in enumerate(AI_WORK):
-        x = 36 + n * col
-        divider = (f'<line x1="{x - 18}" y1="40" x2="{x - 18}" y2="150" stroke="{t["line"]}"/>' if n else "")
-        desc = "".join(text(x, 116 + i * 20, line, "desc") for i, line in enumerate(lines))
-        cols.append(
-            f'<g class="in" style="animation-delay:{0.1 + n * 0.12:.2f}s">{divider}'
-            f'{text(x, 50, label, "mono")}{text(x - 1, 88, title, "title")}{desc}</g>'
+    cells = []
+    for n, (label, heading, lines) in enumerate(items):
+        r, c = divmod(n, 3)
+        x, y = 36 + c * col, r * row_h
+        divider = (f'<line x1="{x - 18}" y1="{y + 40}" x2="{x - 18}" y2="{y + 150}" stroke="{t["line"]}"/>'
+                   if c else "")
+        rule = (f'<line x1="36" y1="{y + 4}" x2="{w - 36}" y2="{y + 4}" stroke="{t["line"]}"/>'
+                if r and c == 0 else "")
+        desc = "".join(text(x, y + 116 + i * 20, line, "desc") for i, line in enumerate(lines))
+        cells.append(
+            f'<g class="in" style="animation-delay:{0.1 + n * 0.1:.2f}s">{rule}{divider}'
+            f'{text(x, y + 50, label, "mono")}{text(x - 1, y + 88, heading, "title")}{desc}</g>'
         )
-    note = (
-        f'<g class="in" style="animation-delay:.5s">'
-        f'<line x1="36" y1="182" x2="{w - 36}" y2="182" stroke="{t["line"]}"/>'
-        f'<circle class="pulse" cx="40" cy="211" r="4" fill="{t["accent"]}"/>'
-        f'<text x="56" y="215" class="note">Daily driver: <tspan fill="{t["text"]}">parallel Claude Code agents with my own skills, hooks and MCP servers</tspan></text></g>'
-    )
-    body = f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>{"".join(cols)}{note}'
+    footer = ""
+    if note:
+        y = grid_h + 2
+        footer = (
+            f'<g class="in" style="animation-delay:.5s">'
+            f'<line x1="36" y1="{y}" x2="{w - 36}" y2="{y}" stroke="{t["line"]}"/>'
+            f'<circle class="pulse" cx="40" cy="{y + 29}" r="4" fill="{t["accent"]}"/>'
+            f'<text x="56" y="{y + 33}" class="note">Daily driver: '
+            f'<tspan fill="{t["text"]}">{escape(note)}</tspan></text></g>'
+        )
+    body = f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>{"".join(cells)}{footer}'
     return svg(w, h, ["mono", "serif", "sans"], css, body,
-               "What I build with AI: " + "; ".join(f"{ti}: {' '.join(l)}" for _, ti, l in AI_WORK))
-
+               f"{title}: " + "; ".join(f"{hd}: {' '.join(l)}" for _, hd, l in items))
 
 PROJECTS = [
-    ("aeon", "GO  ·  AI AGENT", "Aeon",
+    ("aeon", "AI AGENT", "Aeon",
      ["A self-evolving, system-level AI agent that", "lives in your kernel. A virtual sysadmin."]),
-    ("sip", "SWIFT  ·  MACOS", "Sip",
+    ("sip", "MACOS APP", "Sip",
      ["Menu bar app for Claude Code: live usage,", "scheduled sessions, a guard at the plan limit."]),
-    ("iswordpress", "CHROME EXTENSION", "IsWordPress",
+    ("iswordpress", "BROWSER EXTENSION", "IsWordPress",
      ["Spot WordPress sites in one click and see", "which theme and plugins they run."]),
-    ("thumb-browser", "NPM  ·  JAVASCRIPT", "Thumb",
+    ("thumb-browser", "OPEN SOURCE LIBRARY", "Thumb",
      ["Dependency-free browser fingerprinting for", "analytics, bot detection and sessions."]),
-    ("php-unique-visitor", "PHP", "Unique Visitor",
+    ("php-unique-visitor", "ANALYTICS", "Unique Visitor",
      ["A unique visitor and hit counter in plain", "PHP. No MySQL, no setup."]),
-    ("sample-plugin", "WORDPRESS  ·  PHP", "Sample Plugin",
+    ("sample-plugin", "WORDPRESS STARTER", "Sample Plugin",
      ["A clean WordPress plugin starter with", "Tailwind CSS, Webpack and Sass."]),
 ]
 
@@ -365,7 +391,8 @@ def main() -> None:
     for name, t in THEMES.items():
         write("hero", name, hero(t))
         write("experience", name, timeline(t))
-        write("ai", name, ai_section(t))
+        write("ai", name, grid_section(t, AI_WORK, "What I build with AI", AI_NOTE))
+        write("craft", name, grid_section(t, CRAFT, "Beyond the code"))
         for i, (slug, label, title, lines) in enumerate(PROJECTS):
             write(f"project-{slug}", name, card(t, i, label, title, lines))
     build_stats(refetch=not STATS_CACHE.exists())
