@@ -136,7 +136,7 @@ def hero(t: dict) -> str:
         "</g></g>"
         '<line class="rule" x1="57" y1="186" x2="121" y2="186"/>'
         f'<g class="fade d2">{text(56, 222, "I build agents that do the boring parts.", "role")}</g>'
-        f'<g class="fade d3">{text(56, 250, "Architect at heart. No language boundaries.", "sub")}</g>'
+        f'<g class="fade d3">{text(56, 250, "Architect at heart, security first, no language limits.", "sub")}</g>'
         f'<g class="fade d4">{text(56, 284, "$ think --more && code --less", "motto")}'
         f'<rect class="cursor" x="304" y="273" width="8" height="15"/></g>'
         f"{orbits}"
@@ -157,16 +157,22 @@ AI_WORK = [
 CRAFT = [
     ("01  ·  ARCHITECTURE", "Systems design",
      ["Data models, APIs and trade-offs,", "settled before the first line."]),
-    ("02  ·  ANALYSIS", "Requirements",
+    ("02  ·  SECURITY", "Cyber security",
+     ["Threat models, hardening, auth and", "audits, built in from the start."]),
+    ("03  ·  EDGE", "Cloudflare Workers",
+     ["Workers, D1, KV, R2, Durable Objects,", "Queues, Workflows and Workers AI."]),
+    ("04  ·  ANALYSIS", "Requirements",
      ["Turning vague asks into clear scope", "and acceptance criteria."]),
-    ("03  ·  FUNDAMENTALS", "Algorithms",
+    ("05  ·  FUNDAMENTALS", "Algorithms",
      ["Right data structures and complexity,", "fewer round trips, less memory."]),
-    ("04  ·  LEADERSHIP", "Leading teams",
+    ("06  ·  LEADERSHIP", "Leading teams",
      ["Lead engineer and department head.", "Agile, Scrum and steady delivery."]),
-    ("05  ·  QUALITY", "Testing",
+    ("07  ·  QUALITY", "Testing",
      ["Unit, integration and end-to-end tests", "that catch real regressions."]),
-    ("06  ·  OPERATIONS", "DevOps",
-     ["CI/CD, Linux servers, containers and", "edge platforms, run with care."]),
+    ("08  ·  OPERATIONS", "DevOps",
+     ["CI/CD, Linux servers, containers", "and observability, run with care."]),
+    ("09  ·  HARDWARE", "Robotics & circuits",
+     ["Microcontrollers, sensors and", "microelectronics that move things."]),
 ]
 
 AI_NOTE = "parallel Claude Code agents with my own skills, hooks and MCP servers"
@@ -214,19 +220,34 @@ def grid_section(t: dict, items: list, title: str, note: str | None = None) -> s
     return svg(w, h, ["mono", "serif", "sans"], css, body,
                f"{title}: " + "; ".join(f"{hd}: {' '.join(l)}" for _, hd, l in items))
 
-PROJECTS = [
-    ("aeon", "AI AGENT", "Aeon",
+PRODUCTS = [
+    ("packedge", "https://packedge.dev", "SAAS  ·  WORDPRESS", "PackEdge",
+     ["The business OS for WordPress plugin", "makers: licensing, releases, analytics."]),
+    ("xinbox", "https://xinbox.dev", "SAAS  ·  AI SUPPORT", "Xinbox",
+     ["Customer support, automated. Inbox, team,", "AI assistant and help center in one place."]),
+    ("anycapt", "https://anycapt.com", "CHROME EXTENSION  ·  AI", "AnyCapt",
+     ["Captions, subtitles and transcripts for any", "video or meeting on the web, 100+ languages."]),
+    ("likhito", "https://likhito.com", "AI  ·  HANDWRITING", "Likhito",
+     ["Paste any AI answer and get it back in", "your own handwriting on A4, ready to print."]),
+    ("ajaxpress", "https://arraystory.com/ajaxpress/", "WORDPRESS PLUGIN", "AjaxPress",
+     ["Turns any WordPress site into a fast", "single-page app with a persistent player."]),
+    ("insane-mailer", "https://arraystory.com/insane-mailer/", "EMAIL  ·  COMING SOON", "Insane Mailer",
+     ["Queue-based email sending in 130 KB.", "AWS SES, Mailgun or any SMTP."]),
+]
+
+OPEN_SOURCE = [
+    ("aeon", "https://github.com/jafranonline/aeon", "AI AGENT", "Aeon",
      ["A self-evolving, system-level AI agent that", "lives in your kernel. A virtual sysadmin."]),
-    ("sip", "MACOS APP", "Sip",
+    ("sip", "https://github.com/jafranonline/sip", "MACOS APP", "Sip",
      ["Menu bar app for Claude Code: live usage,", "scheduled sessions, a guard at the plan limit."]),
-    ("iswordpress", "BROWSER EXTENSION", "IsWordPress",
+    ("iswordpress", "https://arraystory.com/wordpress-plugin-theme-detector/", "BROWSER EXTENSION", "IsWordPress",
      ["Spot WordPress sites in one click and see", "which theme and plugins they run."]),
-    ("thumb-browser", "OPEN SOURCE LIBRARY", "Thumb",
+    ("thumb-browser", "https://www.npmjs.com/package/thumb-browser", "JS LIBRARY", "Thumb",
      ["Dependency-free browser fingerprinting for", "analytics, bot detection and sessions."]),
-    ("php-unique-visitor", "ANALYTICS", "Unique Visitor",
-     ["A unique visitor and hit counter in plain", "PHP. No MySQL, no setup."]),
-    ("sample-plugin", "WORDPRESS STARTER", "Sample Plugin",
-     ["A clean WordPress plugin starter with", "Tailwind CSS, Webpack and Sass."]),
+    ("owl", "https://github.com/appdets/owl", "REAL-TIME", "Owl",
+     ["Real-time push and messaging for the web,", "over WebSockets and WebRTC."]),
+    ("socketcast", "https://www.npmjs.com/package/socketcast", "STREAMING", "SocketCast",
+     ["Streams audio from a server to browsers", "and APIs over WebSockets."]),
 ]
 
 
@@ -251,6 +272,51 @@ def card(t: dict, i: int, label: str, title: str, lines: list[str]) -> str:
         f"{desc}</g>"
     )
     return svg(w, h, ["mono", "serif", "sans"], css, body, f"{title}: {' '.join(lines)}")
+
+
+def physics(t: dict) -> str:
+    import math
+    w, h = 840, 270
+    cx, cy, r = 680, 135, 84
+    css = f"""
+.mono{{font:11px 'mono';letter-spacing:.14em;fill:{t['muted']}}}
+.big{{font:40px 'serif';fill:{t['text']}}}
+.big-i{{font:40px 'serif-italic';fill:{t['accent']}}}
+.sub{{font:15px 'sans';fill:{t['muted']}}}
+.pole{{font:13px 'mono';fill:{t['muted']}}}
+.in{{animation:in .8s cubic-bezier(.2,.7,.1,1) both}}
+@keyframes in{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
+"""
+    steps = 48
+    pts = [(cx + 58 * math.cos(2 * math.pi * k / steps), cy - 46 + 16 * math.sin(2 * math.pi * k / steps))
+           for k in range(steps + 1)]
+    xs = ";".join(f"{x:.1f}" for x, _ in pts)
+    ys = ";".join(f"{y:.1f}" for _, y in pts)
+    anim = lambda attr, vals: f'<animate attributeName="{attr}" values="{vals}" dur="7s" repeatCount="indefinite"/>'
+    sphere = (
+        f'<g class="in" style="animation-delay:.3s">'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["line"]}"/>'
+        f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="22" fill="none" stroke="{t["line"]}" stroke-dasharray="3 4"/>'
+        f'<ellipse cx="{cx}" cy="{cy - 46}" rx="58" ry="16" fill="none" stroke="{t["accent"]}" stroke-opacity=".3"/>'
+        f'<line x1="{cx}" y1="{cy - r - 8}" x2="{cx}" y2="{cy + r + 8}" stroke="{t["line"]}"/>'
+        f'{text(cx + 10, cy - r - 4, "|0>", "pole")}{text(cx + 10, cy + r + 14, "|1>", "pole")}'
+        f'<line x1="{cx}" y1="{cy}" x2="{pts[0][0]:.1f}" y2="{pts[0][1]:.1f}" stroke="{t["accent"]}" stroke-width="2">'
+        f'{anim("x2", xs)}{anim("y2", ys)}</line>'
+        f'<circle r="5" fill="{t["accent"]}" cx="{pts[0][0]:.1f}" cy="{pts[0][1]:.1f}">{anim("cx", xs)}{anim("cy", ys)}</circle>'
+        f'<circle cx="{cx}" cy="{cy}" r="3" fill="{t["text"]}"/></g>'
+    )
+    body = (
+        f'<rect width="{w}" height="{h}" rx="18" fill="{t["bg"]}"/>'
+        f'<g class="in">{text(48, 62, "CLASSICAL  ·  QUANTUM", "mono")}'
+        f'<text x="46" y="118" class="big">Not bound to</text>'
+        f'<text x="46" y="162" class="big">zero <tspan class="big-i">and</tspan> one.</text></g>'
+        f'<g class="in" style="animation-delay:.2s">'
+        f'{text(48, 206, "I study classical and quantum physics and carry", "sub")}'
+        f'{text(48, 228, "that thinking back into how I build technology.", "sub")}</g>'
+        f"{sphere}"
+    )
+    return svg(w, h, ["mono", "serif", "serif-italic", "sans"], css, body,
+               "Off the clock: classical and quantum physics. Not bound to zero and one.")
 
 
 JOBS = [
@@ -393,8 +459,9 @@ def main() -> None:
         write("experience", name, timeline(t))
         write("ai", name, grid_section(t, AI_WORK, "What I build with AI", AI_NOTE))
         write("craft", name, grid_section(t, CRAFT, "Beyond the code"))
-        for i, (slug, label, title, lines) in enumerate(PROJECTS):
-            write(f"project-{slug}", name, card(t, i, label, title, lines))
+        write("physics", name, physics(t))
+        for i, (slug, _, label, title, lines) in enumerate(PRODUCTS + OPEN_SOURCE):
+            write(f"project-{slug}", name, card(t, i % 6, label, title, lines))
     build_stats(refetch=not STATS_CACHE.exists())
 
 
