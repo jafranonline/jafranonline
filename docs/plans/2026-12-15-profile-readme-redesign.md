@@ -17,8 +17,8 @@ Replace the old text-heavy profile README with a minimal, typographic, lightly a
 2. [x] `scripts/build.py`: subset fonts, generate hero, project cards, timeline, stats SVGs (light + dark)
 3. [x] New `README.md` (replaces `readme.md`)
 4. [x] `scripts/preview.py`: offline preview page; check in browser, light + dark
-5. [ ] Jafran reviews
-6. [ ] Commit, push (workflow `.github/workflows/stats.yml` written)
+5. [x] Jafran reviews
+6. [x] Merged to master, live; stats workflow tested (run succeeded, committed fresh stats)
 
 ## Status
-Pushed to branch `redesign-preview`; verified rendering on github.com (all 24 images load, dark theme switches, fonts and animations work). Hero now "I build agents that do the boring parts." with an AI section. Next: Jafran approves, then merge to master (goes live).
+Done. Live on github.com/jafranonline. Edit text in scripts/build.py or readme.md, then `python3 scripts/build.py && python3 scripts/preview.py`.
